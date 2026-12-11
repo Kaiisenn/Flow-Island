@@ -13,15 +13,15 @@ import android.view.Gravity
 import android.view.WindowManager
 import androidx.compose.ui.platform.ComposeView
 import androidx.core.app.NotificationCompat
-import androidx.lifecycle.ViewTreeLifecycleOwner
-import androidx.lifecycle.ViewTreeViewModelStoreOwner
+import androidx.lifecycle.setViewTreeLifecycleOwner
+import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.LifecycleService
 import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
-import androidx.savedstate.ViewTreeSavedStateRegistryOwner
+import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.aura.island.MainActivity
 import com.aura.island.R
 import com.aura.island.ui.AuraIslandTheme
@@ -60,14 +60,13 @@ class IslandOverlayService : LifecycleService(), ViewModelStoreOwner, SavedState
     private fun showOverlay() {
         val manager = getSystemService(WINDOW_SERVICE) as WindowManager
         windowManager = manager
-        val composeView = ComposeView(this).apply {
-            ViewTreeLifecycleOwner.set(this, this@IslandOverlayService)
-            ViewTreeViewModelStoreOwner.set(this, this@IslandOverlayService)
-            ViewTreeSavedStateRegistryOwner.set(this, this@IslandOverlayService)
-            setContent {
-                AuraIslandTheme {
-                    OverlayIsland()
-                }
+        val composeView = ComposeView(this)
+        composeView.setViewTreeLifecycleOwner(this)
+        composeView.setViewTreeViewModelStoreOwner(this)
+        composeView.setViewTreeSavedStateRegistryOwner(this)
+        composeView.setContent {
+            AuraIslandTheme {
+                OverlayIsland()
             }
         }
         if (Build.VERSION.SDK_INT >= 33) {
