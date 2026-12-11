@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">AuraIsland</string>
+    <string name="notification_listener_label">AuraIsland notification access</string>
+    <string name="accessibility_service_label">AuraIsland island gestures</string>
+    <string name="overlay_channel_name">AuraIsland overlay</string>
+    <string name="overlay_notification_title">AuraIsland is active</string>
+    <string name="overlay_notification_text">Tap to open AuraIsland settings</string>
+</resources>
